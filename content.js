@@ -402,13 +402,13 @@ const CONTENT = {
     label: "Institutions",
     heading: "Where I have studied and worked",
     items: [
-      { name: "Technical University of Munich",  src: "assets/logo-tum.png",        href: "https://www.tum.de/" },
-      { name: "Politecnico di Torino",           src: "assets/logo-polito.png",     href: "https://www.polito.it/" },
-      { name: "IMT Mines Saint-Étienne",         src: "assets/logo-mines.png",      href: "https://www.mines-stetienne.fr/" },
+      { name: "Technical University of Munich",  src: "assets/TUM exact logo.jpeg",        href: "https://www.tum.de/" },
+      { name: "Politecnico di Torino",           src: "assets/polito.jpeg",     href: "https://www.polito.it/" },
+      { name: "IMT Mines Saint-Étienne",         src: "assets/emse.jpeg",      href: "https://www.mines-stetienne.fr/" },
       { name: "NED University of Engineering and Technology", src: "assets/logo-ned.png", href: "https://www.neduet.edu.pk/" },
-      { name: "Fraunhofer ILT",                  src: "assets/logo-fraunhofer.png", href: "https://www.ilt.fraunhofer.de/" },
+      { name: "Fraunhofer ILT",                  src: "assets/Fraunhofer.jpeg", href: "https://www.ilt.fraunhofer.de/" },
       { name: "IFP Energies nouvelles",          src: "assets/logo-ifpen.png",      href: "https://www.ifpenergiesnouvelles.com/" },
-      { name: "Erasmus Mundus",                  src: "assets/logo-erasmus.png",    href: "" }
+      { name: "Erasmus Mundus",                  src: "assets/multiphase masters.jpeg",    href: "" }
     ]
   },
 
