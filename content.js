@@ -132,9 +132,9 @@ const CONTENT = {
         title: "Modelling and Optimization of Fluidic Venturi Powder Switch for Laser Material Deposition",
         summary: "A nozzle that has to deliver a powder stream with a predictable shape and mass flow at high gas velocity. I characterized and optimized it with 3D CFD coupled to particle dynamics, then checked the model against the physical rig.",
         figure: {
-          // A short silent loop works very well here. Example:
-          //   src: "assets/nozzle-loop.mp4",
-          poster: "assets/profile picture.png",
+          // Put your figure here. A still: "assets/nozzle-particles.png"
+          // A silent loop:  src: "assets/nozzle-loop.mp4"
+          //                 poster: "assets/nozzle-still.jpg"
           src: "",
           alt: "Simulation of the powder delivery nozzle",
           caption: "particle tracks · nozzle exit",
@@ -150,6 +150,8 @@ const CONTENT = {
           "Design of experiments covering every factor expected to affect delivery",
           "Validation against measurements from the physical setup"
         ],
+        // Two or three hard numbers carry more weight than any sentence here.
+        // e.g. { value: "±4%", label: "against measured mass flow" }
         stats: [],
         tags: ["ANSYS Fluent", "Particle–fluid coupling", "Turbulence", "DoE", "Experimental validation"]
       },
