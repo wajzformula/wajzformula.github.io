@@ -405,9 +405,9 @@ const CONTENT = {
       { name: "Technical University of Munich",  src: "assets/TUM exact logo.jpeg",        href: "https://www.tum.de/" },
       { name: "Politecnico di Torino",           src: "assets/polito.jpeg",     href: "https://www.polito.it/" },
       { name: "IMT Mines Saint-Étienne",         src: "assets/emse.jpeg",      href: "https://www.mines-stetienne.fr/" },
-      { name: "NED University of Engineering and Technology", src: "assets/logo-ned.png", href: "https://www.neduet.edu.pk/" },
+      { name: "NED University of Engineering and Technology", src: "assets/NED logo.jfif", href: "https://www.neduet.edu.pk/" },
       { name: "Fraunhofer ILT",                  src: "assets/Fraunhofer.jpeg", href: "https://www.ilt.fraunhofer.de/" },
-      { name: "IFP Energies nouvelles",          src: "assets/logo-ifpen.png",      href: "https://www.ifpenergiesnouvelles.com/" },
+      { name: "IFP Energies nouvelles",          src: "assets/logo_ifpen.jpg",      href: "https://www.ifpenergiesnouvelles.com/" },
       { name: "Erasmus Mundus",                  src: "assets/multiphase masters.jpeg",    href: "" }
     ]
   },
