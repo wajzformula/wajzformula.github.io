@@ -60,6 +60,12 @@ const CONTENT = {
     // A quiet line under the sentence.
     roleLine: "Computational multiphase flows, CFD and particle transport",
     places: "Aachen · Torino · Saint-Étienne",
+
+    // The large round photo on the right of the first screen.
+    // The same file as the small one top left is fine. "" hides it.
+    portrait: "assets/profile.jpg",
+    portraitAlt: "Muhammad Wajih Uddin",
+
     buttons: [
       { label: "See the work", href: "#work" },
       { label: "Download CV",  href: "assets/CV.pdf" }
@@ -105,7 +111,15 @@ const CONTENT = {
                    leave src: "" for no picture at all.
                    For video you can also add  poster: "assets/still.jpg"
           bullets  the specific things you did — methods, not adjectives
-          stats    big numbers worth pulling out (up to 3 look best)
+          stats    two or three hard numbers. These carry more weight than
+                   any sentence on the page. Written as:
+                     stats: [
+                       { value: "2.1 M", label: "mesh elements after grid convergence" },
+                       { value: "\u00b14%",   label: "against experimental pressure drop" }
+                     ]
+          diagram  shown only when there is no picture: a few short lines of
+                   notation standing in for the figure. Delete it once you
+                   upload a real figure.
           tags     short labels at the bottom of the card
      --------------------------------------------------------------------- */
   work: {
@@ -124,7 +138,12 @@ const CONTENT = {
           //   poster: "assets/nozzle-still.jpg",
           src: "",
           alt: "Simulation of the powder delivery nozzle",
-          caption: "particle tracks · nozzle exit"
+          caption: "particle tracks · nozzle exit",
+          diagram: [
+            "carrier gas + powder → high-speed jet",
+            "3D CFD ⟷ Lagrangian particle dynamics",
+            "design of experiments · validated on the rig"
+          ]
         },
         bullets: [
           "3D CFD of the internal gas flow coupled with Lagrangian particle dynamics",
@@ -143,7 +162,12 @@ const CONTENT = {
         figure: {
           src: "",
           alt: "Solid volume fraction along the conveying line",
-          caption: "solid volume fraction · Euler–Euler"
+          caption: "solid volume fraction · Euler–Euler",
+          diagram: [
+            "gas ⇄ solid · two interpenetrating continua",
+            "Δp and α_s along the conveying line",
+            "Euler–Euler · Python solver"
+          ]
         },
         bullets: [
           "Euler–Euler two-fluid formulation for the gas and the dispersed solid phase",
@@ -162,7 +186,12 @@ const CONTENT = {
         figure: {
           src: "",
           alt: "Temperature field in the convective plume",
-          caption: "temperature field · DNS"
+          caption: "temperature field · DNS",
+          diagram: [
+            "heated source → buoyant plume",
+            "Boussinesq · u and T solved coupled",
+            "DNS · grid refinement study"
+          ]
         },
         bullets: [
           "Boussinesq approximation for the buoyancy coupling between momentum and energy",
@@ -181,7 +210,12 @@ const CONTENT = {
         figure: {
           src: "",
           alt: "Liquid and gas phase distribution inside the gear pump",
-          caption: "phase distribution · one revolution"
+          caption: "phase distribution · one revolution",
+          diagram: [
+            "liquid + entrained air · one revolution",
+            "dynamic mesh · rigid body motion",
+            "Eulerian mixture · ANSYS Fluent"
+          ]
         },
         bullets: [
           "Eulerian mixture model in ANSYS Fluent for the liquid–gas system",
@@ -200,7 +234,12 @@ const CONTENT = {
         figure: {
           src: "",
           alt: "Particle distribution in the solid–liquid domain",
-          caption: "particle distribution"
+          caption: "particle distribution",
+          diagram: [
+            "inlet → discrete solid particles",
+            "2-D Eulerian domain · phase interaction",
+            "particle distribution · velocity field"
+          ]
         },
         bullets: [
           "Eulerian multiphase framework chosen for the solid–liquid system",
@@ -218,7 +257,12 @@ const CONTENT = {
         figure: {
           src: "",
           alt: "Particle streaks used to reconstruct the velocity field",
-          caption: "synthetic streaks · MATLAB"
+          caption: "synthetic streaks · MATLAB",
+          diagram: [
+            "streak images → velocity field",
+            "MATLAB synthetic data → supervised ML",
+            "flow characteristics predicted directly"
+          ]
         },
         bullets: [
           "Synthetic streak datasets generated in MATLAB",

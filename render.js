@@ -118,6 +118,14 @@
   document.querySelector(".hero__places").textContent = hero.places || "";
   document.querySelector(".hero__hint").textContent = hero.hint || "";
 
+  var heroPortrait = document.querySelector(".hero__portrait");
+  if (has(hero.portrait)) {
+    heroPortrait.src = hero.portrait;
+    heroPortrait.alt = hero.portraitAlt || "";
+    heroPortrait.hidden = false;
+    heroPortrait.addEventListener("error", function () { heroPortrait.hidden = true; });
+  }
+
   var actions = document.querySelector(".hero__actions");
   (hero.buttons || []).forEach(function (b, i) {
     var a = el("a", "btn" + (i === 0 ? " btn--primary" : ""), b.label);
@@ -194,7 +202,7 @@
 
     (w.items || []).forEach(function (p) {
       var fig = p.figure || {};
-      var wantsFigure = has(fig.src) || has(fig.caption) || has(fig.alt);
+      var wantsFigure = has(fig.src) || has(fig.caption) || (fig.diagram || []).length;
 
       var art = el("article", "project reveal" + (wantsFigure ? " project--figured" : ""));
 
@@ -223,6 +231,12 @@
         var figure = el("figure", "figure");
         if (has(fig.src)) {
           figure.appendChild(media(fig));
+        } else if ((fig.diagram || []).length) {
+          var sch = el("div", "schematic");
+          fig.diagram.forEach(function (line) {
+            sch.appendChild(el("div", "schematic__line", line));
+          });
+          figure.appendChild(sch);
         } else {
           var ph = el("div", "figure--empty");
           ph.appendChild(el("span",

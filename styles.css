@@ -224,6 +224,31 @@ body::before {
   max-width: var(--page);
   margin: 0 auto;
   padding: 7rem var(--gutter) 6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.hero__text { min-width: 0; }
+
+.hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  justify-self: end;
+}
+
+.hero__portrait {
+  width: clamp(180px, 22vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--ink-raised);
+  box-shadow:
+    0 0 0 1px rgba(233, 229, 226, 0.14),
+    0 0 0 10px rgba(127, 0, 255, 0.10),
+    0 24px 70px rgba(0, 0, 0, 0.55);
 }
 
 .hero__name {
@@ -258,7 +283,7 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-bottom: 3.2rem;
+  margin-bottom: 0;
 }
 
 .btn {
@@ -295,6 +320,7 @@ body::before {
   color: var(--slate-dim);
   letter-spacing: 0.02em;
   margin: 0;
+  text-align: center;
 }
 
 .hero__hint {
@@ -312,8 +338,23 @@ body::before {
 }
 .hero__hint.is-faded { opacity: 0; }
 
+@media (max-width: 860px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero__aside {
+    align-items: flex-start;
+    justify-self: start;
+    order: -1;
+    gap: 0;
+  }
+  .hero__portrait { width: clamp(104px, 26vw, 150px); }
+  .hero__places { text-align: left; margin-top: 1.5rem; }
+}
+
 @media (max-width: 760px) {
-  .hero__inner { padding-top: 8rem; padding-bottom: 7rem; }
+  .hero__inner { padding-top: 7rem; padding-bottom: 7rem; }
   .hero__name { max-width: 100%; }
   .hero__hint { display: none; }
   .hero__veil {
@@ -488,12 +529,13 @@ body::before {
   gap: clamp(1.4rem, 4vw, 2.6rem);
   margin-top: 1.7rem;
   padding-top: 1.3rem;
-  border-top: 1px solid var(--rule-soft);
+  border-top: 1px solid var(--rule);
 }
+.stat { border-left: 2px solid var(--violet); padding-left: 0.8rem; }
 .stat__value {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--bone);
@@ -540,6 +582,35 @@ body::before {
   color: var(--slate-dim);
   margin-top: 0.6rem;
 }
+
+/* a typographic schematic, used where a project has no figure yet */
+.schematic {
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--violet);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(127, 0, 255, 0.05) 0%, transparent 55%),
+    var(--ink-raised);
+  padding: 1.5rem 1.4rem;
+  display: grid;
+  gap: 0.7rem;
+  align-content: center;
+  min-height: 190px;
+}
+.schematic__line {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--slate);
+  letter-spacing: 0.005em;
+}
+.schematic__line:first-child {
+  color: var(--bone);
+  font-size: 0.9rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.schematic__line:last-child { color: var(--violet-lift); }
 
 /* placeholder shown when a project has no picture yet */
 .figure--empty {
