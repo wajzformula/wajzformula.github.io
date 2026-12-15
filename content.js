@@ -45,7 +45,7 @@ const CONTENT = {
   nav: [
     { label: "About",      id: "about" },
     { label: "Work",       id: "work" },
-    { label: "Experience", id: "experience" },
+   // { label: "Experience", id: "experience" },
     { label: "Methods",    id: "methods" },
     { label: "Contact",    id: "contact" }
   ],
@@ -279,7 +279,7 @@ const CONTENT = {
      6. EXPERIENCE AND EDUCATION — one list, newest first.
         "kind" is the small label: write "Work" or "Education".
      --------------------------------------------------------------------- */
-  experience: {
+ /* // experience: {
     label: "Experience",
     heading: "Where I've worked and studied",
     items: [
@@ -337,7 +337,7 @@ const CONTENT = {
         ]
       }
     ]
-  },
+  }, */
 
   /* ---------------------------------------------------------------------
      7. METHODS AND TOOLS — grouped. Add or remove whole groups freely.
@@ -348,15 +348,15 @@ const CONTENT = {
     groups: [
       {
         title: "Numerical methods",
-        items: ["Finite volume method", "Direct numerical simulation", "Euler–Euler two-fluid models", "Eulerian mixture model", "Dynamic mesh and rigid body motion", "Grid independence studies"]
+        items: ["Finite volume method", "Direct numerical simulation", "Dynamic mesh and rigid body motion", "Grid independence studies"]
       },
       {
         title: "Physics",
-        items: ["Gas–solid flow", "Liquid–liquid and interfacial flow", "Particle–fluid coupling", "Turbulence modelling", "Buoyancy-driven convection", "Multiscale modelling"]
+        items: ["Gas solid flow", "Liquid liquid and interfacial flow", "Particle fluid coupling", "Turbulence modelling", "Multiscale modelling"]
       },
       {
         title: "Programming",
-        items: ["Python", "MATLAB", "LaTeX"]
+        items: ["Python", "MATLAB", "C++", "LaTeX"]
       },
       {
         title: "Simulation and experiment",
@@ -424,11 +424,8 @@ const CONTENT = {
     links: [
       { label: "Email",    value: "wajihuddin23@gmail.com",   href: "mailto:wajihuddin23@gmail.com", copy: true },
       { label: "Academic", value: "mwajih.uddin@tum.de",      href: "mailto:mwajih.uddin@tum.de",    copy: true },
-      { label: "LinkedIn", value: "Add your LinkedIn here",   href: "",                              copy: false },
-      { label: "GitHub",   value: "Add your GitHub here",     href: "",                              copy: false },
-      { label: "Based in", value: "Aachen, Germany",          href: "",                              copy: false }
     ],
-    footerNote: "References available on request."
+    
   },
 
   /* 11. FOOTER */
