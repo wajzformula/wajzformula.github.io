@@ -63,7 +63,7 @@ const CONTENT = {
 
     // The large round photo on the right of the first screen.
     // The same file as the small one top left is fine. "" hides it.
-    portrait: "assets/profile.jpg",
+    portrait: "assets/profile picture.png",
     portraitAlt: "Muhammad Wajih Uddin",
 
     buttons: [
