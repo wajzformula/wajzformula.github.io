@@ -59,7 +59,7 @@ const CONTENT = {
     lede: "I model flows where gas, liquid and solid move together, and write the solvers that run them.",
     // A quiet line under the sentence.
     roleLine: "Computational multiphase flows, CFD and Heat Mass transport",
-    places: "EU",
+    places: "St Etienne, France",
 
     // The large round photo on the right of the first screen.
     // The same file as the small one top left is fine. "" hides it.
@@ -134,7 +134,7 @@ const CONTENT = {
         figure: {
           // A short silent loop works very well here. Example:
           //   src: "assets/nozzle-loop.mp4",
-          //   poster: "assets/nozzle-still.jpg",
+          poster: "assets/profile picture.png",
           src: "",
           alt: "Simulation of the powder delivery nozzle",
           caption: "particle tracks · nozzle exit",
