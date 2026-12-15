@@ -157,51 +157,50 @@ const CONTENT = {
       },
 
       {
-        meta: "Research placement · IFP Energies nouvelles, Lyon · Oct 2024 – Jun 2026",
-        title: "Gas–solid flow in pneumatic conveying of residual particles",
-        summary: "Residual particles are carried to downstream processing through a conveying line, and the pressure loss along it decides whether the line works. I modelled the gas and solid phases as interpenetrating continua and wrote the solver from scratch in Python.",
+        meta: "Group project with IFP Energies nouvelles · Multiphase Master · team of 4",
+        title: "Pneumatic transport of plastic waste and biomass",
+        summary: "Plastic waste and biomass are conveyed pneumatically to downstream processing, and the pressure loss along the line decides whether it works. We built a zero-dimensional two-fluid model that estimates pressure loss and solid volume fraction quickly, and validated it against the conveying experiments of Rautiainen et al.",
         figure: {
-          src: "",
-          alt: "Solid volume fraction along the conveying line",
-          caption: "solid volume fraction · Euler–Euler",
-          diagram: [
-            "gas ⇄ solid · two interpenetrating continua",
-            "Δp and α_s along the conveying line",
-            "Euler–Euler · Python solver"
-          ]
+          src: "assets/pneumatic-pressure-loss.jpg",
+          alt: "Predicted and measured pressure loss against fluid velocity for seven solid mass fluxes",
+          caption: "pressure loss · model vs experiment · seven mass fluxes"
         },
         bullets: [
-          "Euler–Euler two-fluid formulation for the gas and the dispersed solid phase",
-          "Particle–gas and particle–wall interaction treated through closure models",
-          "Solver built in Python, with the transport behaviour resolved along the line",
-          "Validated against experimental data and published results"
+          "Two-fluid framework with fluid and solid momentum balances, and wall friction through fitted parameters",
+          "Three root finders compared — SciPy fsolve, bisection and Newton–Raphson: Newton–Raphson converged fastest, bisection was the most stable",
+          "Six drag closures implemented: Richardson–Zaki, Ishii–Zuber, Ergun, Buyevich, and the non-spherical Markauskas and Yang/Ergun–Wen–Yu correlations",
+          "A hydrostatic term added to the momentum balance removed a systematic under-prediction of the pressure gradient",
+          "The model reproduces the trends and the sensitivity to process variables, but under-predicts the absolute pressure loss at high flow rates"
         ],
-        stats: [],
-        tags: ["Python", "Euler–Euler", "Gas–solid flow", "Drag closures"]
+        stats: [
+          { value: "3.5–13 m/s", label: "fluid velocity range validated" },
+          { value: "5.1–80.7", label: "solid mass flux, kg/m²/s, across seven loadings" },
+          { value: "6", label: "drag closures compared against the same data" }
+        ],
+        tags: ["Python", "Two-fluid model", "Gas–solid flow", "Drag closures", "Root finding"]
       },
 
       {
-        meta: "Course project · Numerical methods · 2025",
-        title: "Direct numerical simulation of buoyancy-driven convection",
-        summary: "A DNS solver written in Python for convection along a heated source under the Boussinesq approximation, resolving the coupled flow and heat transfer without a turbulence model.",
+        meta: "Course project · Computational Thermo-Fluid Dynamics · Feb 2026 · with Taha Javed",
+        title: "Verification and validation of a 2-D natural convection solver",
+        summary: "Natural convection in a differentially heated square cavity is the classical benchmark for buoyancy-driven flow. We wrote the solver in the stream function–vorticity formulation under the Boussinesq approximation, then put it through a full verification and validation study rather than stopping at a plausible-looking picture.",
         figure: {
-          src: "",
-          alt: "Temperature field in the convective plume",
-          caption: "temperature field · DNS",
-          diagram: [
-            "heated source → buoyant plume",
-            "Boussinesq · u and T solved coupled",
-            "DNS · grid refinement study"
-          ]
+          src: "assets/convection-velocity.jpg",
+          alt: "Velocity magnitude and streamlines in the differentially heated cavity",
+          caption: "velocity magnitude and streamlines · Ra = 10⁴"
         },
         bullets: [
-          "Boussinesq approximation for the buoyancy coupling between momentum and energy",
-          "Coupled velocity and temperature fields resolved on the full grid",
-          "Verification by grid refinement study",
-          "Validation against published experimental and numerical results"
+          "Second-order finite differences on a structured Cartesian grid, driven to steady state by a pseudo-transient scheme with relaxation",
+          "Grid refinement over N = 21 to 61; observed order of accuracy recovered by Richardson extrapolation",
+          "Verified independently of benchmark data by a closed energy balance and by the symmetry of the velocity field",
+          "Validated against de Vahl Davis (1983) on Nusselt number, stream function and velocity extrema at Ra = 10³, 10⁴ and 10⁵"
         ],
-        stats: [],
-        tags: ["Python", "DNS", "Heat transfer", "Grid convergence"]
+        stats: [
+          { value: "2.00%", label: "largest error against de Vahl Davis; most quantities under 1%" },
+          { value: "2.02", label: "observed order of accuracy, against 2 by construction" },
+          { value: "10⁻⁷", label: "symmetry error and convergence tolerance" }
+        ],
+        tags: ["Python", "Finite difference", "Stream function–vorticity", "Boussinesq", "Verification & validation"]
       },
 
       {
@@ -253,25 +252,25 @@ const CONTENT = {
 
       {
         meta: "Bachelor's thesis · NED University of Engineering and Technology · 2023",
-        title: "Machine-learning-enhanced particle streak velocimetry",
-        summary: "Particle streak velocimetry extracts flow fields from streak images, but the extraction step is expensive. I trained a supervised model on synthetic data to predict flow characteristics directly, making CFD-based flow analysis cheaper to run.",
+        title: "Learning to steer a particle streak velocimetry solver",
+        summary: "Particle streak velocimetry recovers a particle's trajectory from a single long-exposure frame, but the fit is non-convex, so the reference algorithm runs eight bounded least-squares fits per streak and keeps the best. I asked whether a classifier could predict which fitting condition will win, cutting eight fits to one while the velocities still come from the physical model.",
         figure: {
-          src: "",
-          alt: "Particle streaks used to reconstruct the velocity field",
-          caption: "synthetic streaks · MATLAB",
-          diagram: [
-            "streak images → velocity field",
-            "MATLAB synthetic data → supervised ML",
-            "flow characteristics predicted directly"
-          ]
+          src: "assets/streak-images.jpg",
+          alt: "Short-exposure particle images beside long-exposure streaks in flow past a capped cylinder",
+          caption: "flow past a capped cylinder, Re = 1280 · short exposure (left), streaks (right)"
         },
         bullets: [
-          "Synthetic streak datasets generated in MATLAB",
-          "Supervised machine learning in Python trained to predict flow characteristics",
-          "Advanced a novel particle streak velocimetry algorithm for flow and structural design"
+          "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex with known trajectories, auto-labelled by their best fitting condition",
+          "Cast condition selection as image classification over a VGG16 base on 512 × 512 frames",
+          "The recorded training run did not learn — accuracy sat at chance and the loss read exactly zero",
+          "Diagnosed the causes in code review: a softmax sized for eight classes against three integer labels, a dense head of 33.6 M weights on 78 training images, and rotation augmentation that corrupts the very labels it was meant to enrich",
+          "The lesson I took into graduate work: validate a learned shortcut against the solver it replaces before claiming a speedup"
         ],
-        stats: [],
-        tags: ["MATLAB", "Python", "Machine learning", "Flow measurement"]
+        stats: [
+          { value: "8 → 1", label: "fits per streak, the speedup the method targets" },
+          { value: "chance", label: "accuracy reached by the recorded run; not yet demonstrated" }
+        ],
+        tags: ["MATLAB", "Python", "Keras", "Machine learning", "Flow measurement"]
       }
 
     ]
