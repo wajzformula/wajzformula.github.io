@@ -58,8 +58,8 @@ const CONTENT = {
     // One sentence. Keep it plain enough that a non-specialist understands it.
     lede: "I model flows where gas, liquid and solid move together, and write the solvers that run them.",
     // A quiet line under the sentence.
-    roleLine: "Computational multiphase flows, CFD and particle transport",
-    places: "Aachen · Torino · Saint-Étienne",
+    roleLine: "Computational multiphase flows, CFD and Heat Mass transport",
+    places: "EU",
 
     // The large round photo on the right of the first screen.
     // The same file as the small one top left is fine. "" hides it.
@@ -81,7 +81,7 @@ const CONTENT = {
     label: "About",
     heading: "Physics I can defend, code I can run",
     paragraphs: [
-      "I build numerical models of multiphase systems and the solvers that run them. Most of my work sits where a continuous fluid meets a dispersed phase: particles in a carrier gas, bubbles in a rotating pump, a powder stream leaving a nozzle at speed.",
+      "I build numerical models of multiphase systems and the solvers that run them. Most of my work sits where a continuous fluid meets a dispersed phase",
       "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Computational Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent twenty months at IFP Energies nouvelles in Lyon on gas–solid transport, and wrote my thesis at Fraunhofer ILT in Aachen on a high-speed powder delivery device.",
       "The problems I like need a model that is honest about its assumptions and still cheap enough to run: residual plastic particles in a conveying line, air entrainment in a gear pump, buoyant convection resolved all the way down."
     ],
