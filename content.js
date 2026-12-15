@@ -67,7 +67,6 @@ const CONTENT = {
     portraitAlt: "Muhammad Wajih Uddin",
 
     buttons: [
-      { label: "See the work", href: "#work" },
       { label: "Download CV",  href: "assets/CV.pdf" }
     ],
     // Tells visitors the background reacts to them. Keep it short.
