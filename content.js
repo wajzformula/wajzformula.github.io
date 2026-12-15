@@ -27,9 +27,9 @@ const CONTENT = {
      --------------------------------------------------------------------- */
   meta: {
     title: "Muhammad Wajih Uddin — Computational Multiphase Flows",
-    description: "Computational engineer working on multiphase flow, gas–solid transport and CFD solvers.",
+    description: "Computational engineer working on multiphase flow, heat mass transport and CFD solvers.",
     // Shown in the top-left corner of the navigation bar.
-    wordmark: "Wajih Uddin",
+    wordmark: "Wajih",
 
     // Your profile picture, top left. Upload it to assets/ and name it here.
     // A square photo works best. Leave as "" to show no picture.
