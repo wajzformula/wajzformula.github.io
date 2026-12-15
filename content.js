@@ -33,7 +33,7 @@ const CONTENT = {
 
     // Your profile picture, top left. Upload it to assets/ and name it here.
     // A square photo works best. Leave as "" to show no picture.
-    avatar: "assets/profile.jpg",
+    avatar: "assets/profile picture.png",
     avatarAlt: "Muhammad Wajih Uddin"
   },
 
