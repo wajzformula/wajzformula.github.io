@@ -81,12 +81,12 @@ const CONTENT = {
     heading: "Physics I can defend, code I can run",
     paragraphs: [
       "I build numerical models of multiphase systems and the solvers that run them. Most of my work sits where a continuous fluid meets a dispersed phase",
-      "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Computational Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent twenty months at IFP Energies nouvelles in Lyon on gas–solid transport, and wrote my thesis at Fraunhofer ILT in Aachen on a high-speed powder delivery device.",
-      "The problems I like need a model that is honest about its assumptions and still cheap enough to run: residual plastic particles in a conveying line, air entrainment in a gear pump, buoyant convection resolved all the way down."
+      "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Computational Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimiaztion analyses on high speed venturi powder delivery device.",
+      "The problems I like need a model that is honest about its assumptions and still cheap enough to run."
     ],
     // The short facts column on the right. Add or remove rows freely.
     facts: [
-      { label: "Based in",   value: "Aachen, Germany" },
+      { label: "Based in",   value: "France" },
       { label: "Studying",   value: "MSc Computational Multiphase Flow Systems — TUM, PoliTo, Mines Saint-Étienne" },
       { label: "Funded by",  value: "Erasmus Mundus scholarship" },
       { label: "Working in", value: "Python, MATLAB, ANSYS Fluent, OpenFOAM" }
@@ -123,14 +123,14 @@ const CONTENT = {
      --------------------------------------------------------------------- */
   work: {
     label: "Work",
-    heading: "Selected simulations and solvers",
-    intro: "Thesis, placement and course work, from solvers written from scratch to industrial CFD studies.",
+    heading: "Some simulations and solvers",
+    intro: "Thesis, placement and course work, from solvers in scratch to industrial CFD studies.",
     items: [
 
       {
         meta: "Master's thesis · Fraunhofer ILT, Aachen · Apr–Sep 2026",
-        title: "High-speed fluidic device for powder delivery",
-        summary: "A nozzle that has to deliver a powder stream with a predictable shape and mass flow at high gas velocity. I characterised and optimised it with 3D CFD coupled to particle dynamics, then checked the model against the physical rig.",
+        title: "Modelling and Optimization of Fluidic Venturi Powder Switch for Laser Material Deposition",
+        summary: "A nozzle that has to deliver a powder stream with a predictable shape and mass flow at high gas velocity. I characterized and optimized it with 3D CFD coupled to particle dynamics, then checked the model against the physical rig.",
         figure: {
           // A short silent loop works very well here. Example:
           //   src: "assets/nozzle-loop.mp4",
