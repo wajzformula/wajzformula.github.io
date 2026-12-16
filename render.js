@@ -6,7 +6,107 @@
 (function () {
   "use strict";
 
-  var C = window.CONTENT || (typeof CONTENT !== "undefined" ? CONTENT : null);
+  var BASE = window.CONTENT || (typeof CONTENT !== "undefined" ? CONTENT : null);
+  var T = window.TRANSLATIONS || {};
+
+  var LANGS = [
+    { code: "en", label: "English" },
+    { code: "fr", label: "Français" },
+    { code: "de", label: "Deutsch" }
+  ];
+
+  function readLang() {
+    try {
+      var saved = localStorage.getItem("lang");
+      if (saved && T[saved]) return saved;
+      if (saved === "en") return "en";
+    } catch (e) {}
+    var nav = (navigator.language || "").slice(0, 2).toLowerCase();
+    return T[nav] ? nav : "en";
+  }
+  function writeLang(code) {
+    try { localStorage.setItem("lang", code); } catch (e) {}
+  }
+  var lang = readLang();
+
+  /* Lays the translation over the English copy. Arrays merge by position,
+     so the first French bullet replaces the first English bullet. Anything
+     the translation leaves out keeps its English text. */
+  function merge(base, over) {
+    if (over === undefined || over === null) return base;
+    if (Array.isArray(base)) {
+      if (!Array.isArray(over)) return base;
+      return base.map(function (item, i) {
+        if (over[i] === undefined) return item;
+        if (typeof item === "object" && item !== null && typeof over[i] === "object") {
+          return merge(item, over[i]);
+        }
+        return over[i];
+      });
+    }
+    if (typeof base === "object" && base !== null) {
+      if (typeof over !== "object") return base;
+      var out = {};
+      Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+      Object.keys(over).forEach(function (k) {
+        out[k] = (k in base) ? merge(base[k], over[k]) : over[k];
+      });
+      return out;
+    }
+    return over;
+  }
+
+  /* Parts of the translation file are written as plain lists, because the
+     English side carries data the translation must never touch: section
+     ids, file paths, email addresses, the stat numbers themselves. Those
+     lists are widened into the real shape FIRST, so the merge below only
+     ever lays an object over an object and leaves untranslated keys alone.
+     Getting this order wrong silently blanks hrefs and stat values. */
+  function expand(tr) {
+    var o = JSON.parse(JSON.stringify(tr));
+
+    if (Array.isArray(o.nav)) {
+      o.nav = o.nav.map(function (label) { return { label: label }; });
+    }
+    if (o.hero && Array.isArray(o.hero.buttons)) {
+      o.hero.buttons = o.hero.buttons.map(function (label) { return { label: label }; });
+    }
+    if (o.work && Array.isArray(o.work.items)) {
+      o.work.items = o.work.items.map(function (item) {
+        if (!item) return item;
+        if (Array.isArray(item.stats)) {
+          item.stats = item.stats.map(function (label) { return { label: label }; });
+        }
+        if (Array.isArray(item.figures)) {
+          item.figure = item.figures.map(function (caption) { return { caption: caption }; });
+          delete item.figures;
+        }
+        return item;
+      });
+    }
+    return o;
+  }
+
+  function build(code) {
+    var base = JSON.parse(JSON.stringify(BASE));
+    var tr = T[code];
+    if (!tr) return base;
+
+    var over = expand(tr);
+
+    /* a project with one figure holds an object, not an array; match that
+       shape so the caption lands on it */
+    if (over.work && Array.isArray(over.work.items)) {
+      over.work.items.forEach(function (item, i) {
+        var baseItem = base.work.items[i];
+        if (!item || !baseItem || !Array.isArray(item.figure)) return;
+        if (!Array.isArray(baseItem.figure)) item.figure = item.figure[0];
+      });
+    }
+    return merge(base, over);
+  }
+
+  var C = BASE ? build(lang) : null;
   if (!C) {
     document.body.innerHTML =
       '<p style="font-family:monospace;padding:3rem;color:#E8A33D">' +
@@ -76,6 +176,8 @@
     });
     return ul;
   }
+
+  function paint() {
 
   /* --- head and tab ---------------------------------------------------- */
 
@@ -433,12 +535,89 @@
 
   document.querySelector(".footer__text").textContent = (C.footer && C.footer.text) || "";
 
+  document.documentElement.lang = lang;
+  buildLangPicker();
+
+  }  /* end paint() */
+
+  /* --- language picker, sitting at the end of the nav -------------------- */
+
+  function buildLangPicker() {
+    var navUl = document.querySelector(".navlinks");
+    var old = navUl.querySelector(".langpick");
+    if (old) old.parentNode.remove();
+
+    var li = el("li");
+    var wrap = el("div", "langpick");
+
+    var btn = el("button", "langpick__btn");
+    btn.type = "button";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    var current = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
+    btn.appendChild(el("span", null, current.code.toUpperCase()));
+    btn.appendChild(el("span", "langpick__caret", "\u25BE"));
+
+    var menu = el("ul", "langpick__menu");
+    menu.setAttribute("role", "listbox");
+    LANGS.forEach(function (l) {
+      var item = el("li");
+      var opt = el("button", "langpick__opt" + (l.code === lang ? " is-on" : ""), l.label);
+      opt.type = "button";
+      opt.setAttribute("role", "option");
+      opt.setAttribute("aria-selected", l.code === lang ? "true" : "false");
+      opt.addEventListener("click", function () {
+        close();
+        if (l.code === lang) return;
+        lang = l.code;
+        writeLang(lang);
+        C = build(lang);
+        repaint();
+      });
+      item.appendChild(opt);
+      menu.appendChild(item);
+    });
+
+    function open()  { wrap.classList.add("is-open");  btn.setAttribute("aria-expanded", "true"); }
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      wrap.classList.contains("is-open") ? close() : open();
+    });
+    document.addEventListener("click", function (e) {
+      if (!wrap.contains(e.target)) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    li.appendChild(wrap);
+    navUl.appendChild(li);
+  }
+
+  /* Clears what paint() wrote and writes it again in the new language.
+     The hero canvas is untouched, so the simulation keeps running. */
+  function repaint() {
+    document.querySelector(".navlinks").replaceChildren();
+    document.querySelector(".hero__actions").replaceChildren();
+    document.getElementById("sections").replaceChildren();
+    paint();
+    document.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("is-in"); });
+    wireBehaviour();
+  }
+
+  paint();
+
   /* ==========================================================================
      Behaviour: reveals, active nav link, scrolled top bar
      ======================================================================= */
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function wireBehaviour() {
   if (!reduced && "IntersectionObserver" in window) {
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -470,6 +649,10 @@
     }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
     watched.forEach(function (s) { spy.observe(s); });
   }
+
+  }  /* end wireBehaviour() */
+
+  wireBehaviour();
 
   var bar = document.querySelector(".topbar");
   var onScroll = function () {

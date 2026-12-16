@@ -171,6 +171,85 @@ body::before {
 .navlinks a.is-active { color: var(--bone); }
 .navlinks a.is-active::after { transform: scaleX(1); }
 
+/* ============================================================================
+   LANGUAGE PICKER  (sits at the end of the nav, after Contact)
+   ========================================================================= */
+
+.langpick { position: relative; }
+
+.langpick__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+  background: rgba(127, 0, 255, 0.16);
+  border: 1px solid var(--violet);
+  border-radius: 999px;
+  padding: 0.3rem 0.68rem;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.25s ease;
+}
+.langpick__btn:hover,
+.langpick.is-open .langpick__btn {
+  background: var(--violet);
+  box-shadow: 0 0 18px rgba(127, 0, 255, 0.35);
+}
+.langpick__caret {
+  font-size: 0.6rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+.langpick.is-open .langpick__caret { transform: rotate(180deg); }
+
+.langpick__menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 148px;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 120;
+}
+.langpick.is-open .langpick__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.langpick__opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--body);
+  font-size: 0.88rem;
+  color: var(--slate);
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.langpick__opt:hover { background: rgba(230, 228, 222, 0.07); color: var(--bone); }
+.langpick__opt.is-on { color: var(--violet-lift); }
+.langpick__opt.is-on::after { content: " \2022"; }
+
+@media (max-width: 430px) {
+  .langpick__btn { padding: 0.26rem 0.5rem; font-size: 0.7rem; }
+}
+
 @media (max-width: 640px) {
   .brand__avatar { width: 28px; height: 28px; }
   .navlinks { gap: 0.95rem; }
@@ -178,7 +257,8 @@ body::before {
   .wordmark { font-size: 0.92rem; }
 }
 @media (max-width: 430px) {
-  .navlinks li:nth-child(n+4) { display: none; }
+  /* trim nav links on narrow phones, but never the language picker */
+  .navlinks li:nth-child(n+4):not(:last-child) { display: none; }
 }
 
 /* ============================================================================
