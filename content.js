@@ -58,7 +58,7 @@ const CONTENT = {
     // One sentence. Keep it plain enough that a non-specialist understands it.
     lede: "I model flows where gas, liquid and solid move together, and write the solvers that run them.",
     // A quiet line under the sentence.
-    roleLine: "Computational multiphase flows, CFD and Heat Mass transport",
+    roleLine: "Computational & Experimental Multiphase Flow systems, CFD, and Heat Mass Transport",
     places: "St Etienne, France",
 
     // The large round photo on the right of the first screen.
