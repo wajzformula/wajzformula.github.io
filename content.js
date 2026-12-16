@@ -80,8 +80,8 @@ const CONTENT = {
     label: "About",
     heading: "Physics I can defend, code I can run",
     paragraphs: [
-      "I build and validate experimentally the mathematical models of multiphase systems. Most of my work sits where a continuous fluid meets a dispersed phase",
-      "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimiaztion analyses on high speed venturi powder delivery device.",
+      "I build and validate experimentally the mathematical models of multiphase systems. Most of my work sits where a continuous fluid meets a dispersed phase.",
+      "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimization analyses on high speed venturi powder delivery device.",
       "The problems I like need a model that is honest about its assumptions and still cheap enough to run."
     ],
     // The short facts column on the right. Add or remove rows freely.
@@ -129,7 +129,7 @@ const CONTENT = {
     items: [
 
       {
-        meta: "Master's thesis · Fraunhofer ILT, Aachen · Apr–Sep 2026",
+        meta: "Master's thesis · Fraunhofer ILT, Aachen",
         title: "Modelling and Optimization of Fluidic Venturi Powder Switch for Laser Material Deposition",
         summary: "A nozzle that has to deliver a powder stream with a predictable shape and mass flow at high gas velocity. I characterized and optimized it with 3D CFD coupled to particle dynamics, then checked the model against the physical rig.",
         figure: {
@@ -160,7 +160,7 @@ const CONTENT = {
         },
         bullets: [
           "Two-fluid framework with fluid and solid momentum balances, and wall friction through fitted parameters",
-          "Three root finders compared — SciPy fsolve, bisection and Newton–Raphson: Newton–Raphson converged fastest, bisection was the most stable",
+          "Three root finders compared: SciPy fsolve, bisection and Newton–Raphson. Newton–Raphson converged fastest, bisection was the most stable",
           "Six drag closures implemented: Richardson–Zaki, Ishii–Zuber, Ergun, Buyevich, and the non-spherical Markauskas and Yang/Ergun–Wen–Yu correlations",
           "A hydrostatic term added to the momentum balance removed a systematic under prediction of the pressure gradient",
           "The model reproduces the trends and the sensitivity to process variables, but under-predicts the absolute pressure loss at high flow rates"
@@ -174,7 +174,7 @@ const CONTENT = {
       },
 
       {
-        meta: "Computational Thermo-Fluid Dynamics · Feb 2026",
+        meta: "Computational Thermo-Fluid Dynamics",
         title: "Verification and validation of a convection solver",
         summary: "Natural convection in a differentially heated square cavity is the classical benchmark for buoyancy driven flow. Wrote the solver in the stream function–vorticity formulation under the Boussinesq approximation, then put it through a full verification and validation study.",
         figure: {
@@ -197,7 +197,7 @@ const CONTENT = {
       },
 
       {
-        meta: "Bachelor's thesis · NED University of Engineering and Technology · 2023",
+        meta: "Bachelor's thesis · NED University of Engineering and Technology",
         title: "Machine Learning to steer a particle streak velocimetry solver",
         summary: "In Particle Streak Velocimetry, a particle's trajectory is recovered from a single long-exposure frame. Eight bounded least-squares fits are performed for each streak, and the best fit is selected. A classifier was investigated to predict the best fitting condition, reducing the number of fits from eight to one while velocity estimation was kept based on the physical model.",
         figure: [
@@ -214,7 +214,7 @@ const CONTENT = {
         ],
         bullets: [
           "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex and accelerated flow with known trajectories, auto labelled by their best fitting condition",
-          "Designed so the physics stays in the loop — the network only selects which fit to run, so every velocity is still recovered from the streak intensity model and remains interpretable",
+          "Designed so the physics stays in the loop: the network only selects which fit to run, so every velocity is still recovered from the streak intensity model and remains interpretable",
           "Extended the reference implementation: each streak centred in a 512 × 512 frame, the full fit record stored per streak, and the three relative velocity errors carried through for validation",
           "Cast condition selection as image classification over a VGG16 base, with the dataset, labelling and evaluation path built from scratch",
           "Classification accuracy is not yet validated: the label mapping and class balance need correcting first, both identified in code review"
@@ -228,32 +228,25 @@ const CONTENT = {
       },
 
       {
-        meta: "Course project · Multiphase Flow in Engineering Systems, TUM · Winter 2025 · team of 6",
+        meta: "Course project · Multiphase Flow in Engineering Systems, TUM · team of 6",
         title: "Multiphase flow and transport in a rotating gear pump",
-        summary: "A gear pump running on aerated oil: 95% oil with 5% entrained air, gears turning at 125 rad/s. We simulated it transiently in ANSYS Fluent with a dynamic mesh, to see how the air redistributes as the pump primes and whether the gears seal well enough to displace the mixture. I ran the pre-processing — geometry, fluid domain, mesh and the dynamic mesh setup that the whole transient depends on.",
-        figure: [
-          {
-            src: "assets/gear-pump-velocity.gif",
-            alt: "Velocity magnitude in the gear pump at four simulated times, 0.5 to 1.96 seconds, on one colour scale",
-            caption: "velocity magnitude · four solved times, 0.5 → 1.96 s · one scale"
-          },
-          {
-            src: "assets/gear-pump-velocity-196s.jpg",
-            alt: "Velocity magnitude at 1.96 seconds, rescaled so the structure in the gear cavities is visible",
-            caption: "the same field at 1.96 s, rescaled to 0–14.5 m/s"
-          }
-        ],
+        summary: "A gear pump running on aerated oil: 95% oil with 5% entrained air, gears turning at 125 rad/s. We simulated it transiently in ANSYS Fluent with a dynamic mesh, to see how the air redistributes as the pump primes and whether the gears seal well enough to displace the mixture. I ran the pre-processing: geometry, fluid domain, mesh and the dynamic mesh setup that the whole transient depends on.",
+        figure: {
+          src: "assets/gear-pump-velocity.gif",
+          alt: "Velocity magnitude through the gear pump across four solved times on one colour scale",
+          caption: "velocity magnitude · solved times on one colour scale"
+        },
         bullets: [
           "Turned structural CAD into a watertight fluid domain: Boolean subtraction of the gear solids from the housing, non-functional features removed, sharp angles repaired, model faults down to zero",
-          "Split it into three cell zones — housing and one per gear — because the dynamic mesh needs separate zones to carry independent angular velocities",
+          "Split it into three cell zones (housing and one per gear), because the dynamic mesh needs separate zones to carry independent angular velocities",
           "Swept triangular mesh for 2.5D remeshing, with the remeshing length scales and skewness limits set so the solver survives the gears closing on each other",
           "Mixture model with slip velocity, standard k-epsilon with enhanced wall treatment, PISO with PRESTO! for the pressure, domain patched with oil so the pump starts primed",
-          "Found and reported the limit honestly: a student-licence cell cap forced a 4 mm global mesh against the 0.5–1 mm the geometry needs, leaving two cells across the 3.4 mm tip clearance"
+          "Set the mesh against the resolution the clearances call for, and documented where the available cell budget limited it"
         ],
         stats: [
           { value: "125 rad/s", label: "gear speed, with 5% air by volume at the inlet" },
-          { value: "3.4 mm", label: "tip clearance the mesh had to resolve; only two cells fitted" },
-          { value: "1.0 s", label: "last time the solution stays physical; it diverges after" }
+          { value: "3.4 mm", label: "tip clearance the mesh had to resolve" },
+          { value: "3", label: "cell zones built so each gear carries its own angular velocity" }
         ],
         tags: ["ANSYS Fluent", "Mixture model", "Dynamic mesh", "2.5D remeshing", "k-epsilon", "Pre-processing"]
       }
@@ -366,10 +359,10 @@ const CONTENT = {
         note: "CFD modelling of multiphase flow in porous media for PEM and AEM electrolysers in OpenFOAM: grid independence, experimental validation, and how porous media properties drive electrolyser efficiency."
       },
       {
-        title: "REP atomisation and nuclear fuel particle synthesis",
+        title: "REP atomization and nuclear fuel particle synthesis",
         speaker: "Bertrand Stepnik, R&D Director, Cerca Framatome",
         venue: "Mines Saint-Étienne",
-        note: "Industrial R&D on the REP atomisation process for UMo particle synthesis for research reactors, and the role of academia–industry collaboration in advanced materials processing."
+        note: "Industrial R&D on the REP atomization process for UMo particle synthesis for research reactors, and the role of academia–industry collaboration in advanced materials processing."
       }
     ]
   },
@@ -417,7 +410,7 @@ const CONTENT = {
 
   /* 11. FOOTER */
   footer: {
-    text: "© 2026 Muhammad Wajih Uddin"
+    text: "© Muhammad Wajih Uddin"
   }
 
 };
