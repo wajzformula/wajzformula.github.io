@@ -80,8 +80,8 @@ const CONTENT = {
     label: "About",
     heading: "Physics I can defend, code I can run",
     paragraphs: [
-      "I build numerical models of multiphase systems and the solvers that run them. Most of my work sits where a continuous fluid meets a dispersed phase",
-      "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Computational Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimiaztion analyses on high speed venturi powder delivery device.",
+      "I build and validate experimentallay the mathematical models of multiphase systems. Most of my work sits where a continuous fluid meets a dispersed phase",
+      "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimiaztion analyses on high speed venturi powder delivery device.",
       "The problems I like need a model that is honest about its assumptions and still cheap enough to run."
     ],
     // The short facts column on the right. Add or remove rows freely.
