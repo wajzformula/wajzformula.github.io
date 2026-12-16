@@ -201,8 +201,13 @@
     var wrap = el("div", "projects");
 
     (w.items || []).forEach(function (p) {
-      var fig = p.figure || {};
-      var wantsFigure = has(fig.src) || has(fig.caption) || (fig.diagram || []).length;
+      // A project may carry one figure (figure: { ... }) or several
+      // (figure: [ { ... }, { ... } ]). Both forms are accepted.
+      var figs = Array.isArray(p.figure) ? p.figure : (p.figure ? [p.figure] : []);
+      figs = figs.filter(function (f) {
+        return has(f.src) || has(f.caption) || (f.diagram || []).length;
+      });
+      var wantsFigure = figs.length > 0;
 
       var art = el("article", "project reveal" + (wantsFigure ? " project--figured" : ""));
 
@@ -228,24 +233,29 @@
 
       if (wantsFigure) {
         var holder = el("div", "project__figurewrap");
-        var figure = el("figure", "figure");
-        if (has(fig.src)) {
-          figure.appendChild(media(fig));
-        } else if ((fig.diagram || []).length) {
-          var sch = el("div", "schematic");
-          fig.diagram.forEach(function (line) {
-            sch.appendChild(el("div", "schematic__line", line));
-          });
-          figure.appendChild(sch);
-        } else {
-          var ph = el("div", "figure--empty");
-          ph.appendChild(el("span",
-            null,
-            "Drop a result image in assets/ and name it in content.js"));
-          figure.appendChild(ph);
-        }
-        if (has(fig.caption)) figure.appendChild(el("figcaption", null, fig.caption));
-        holder.appendChild(figure);
+        if (figs.length > 1) holder.classList.add("project__figurewrap--stacked");
+
+        figs.forEach(function (fig) {
+          var figure = el("figure", "figure");
+          if (has(fig.src)) {
+            figure.appendChild(media(fig));
+          } else if ((fig.diagram || []).length) {
+            var sch = el("div", "schematic");
+            fig.diagram.forEach(function (line) {
+              sch.appendChild(el("div", "schematic__line", line));
+            });
+            figure.appendChild(sch);
+          } else {
+            var ph = el("div", "figure--empty");
+            ph.appendChild(el("span",
+              null,
+              "Drop a result image in assets/ and name it in content.js"));
+            figure.appendChild(ph);
+          }
+          if (has(fig.caption)) figure.appendChild(el("figcaption", null, fig.caption));
+          holder.appendChild(figure);
+        });
+
         art.appendChild(holder);
       }
 

@@ -103,7 +103,8 @@ const CONTENT = {
           meta     a short line: what kind of work, where, when
           title    the project name
           summary  2–3 sentences: what the problem was and what you did
-          figure   a picture, GIF or video of your results.
+          figure   a picture, GIF or video of your results. For more than one,
+                   wrap them in square brackets:  figure: [ { ... }, { ... } ]
                    .jpg .png .webp  -> still image
                    .gif             -> animates by itself
                    .mp4 .webm       -> plays silently on a loop, no controls
@@ -132,17 +133,9 @@ const CONTENT = {
         title: "Modelling and Optimization of Fluidic Venturi Powder Switch for Laser Material Deposition",
         summary: "A nozzle that has to deliver a powder stream with a predictable shape and mass flow at high gas velocity. I characterized and optimized it with 3D CFD coupled to particle dynamics, then checked the model against the physical rig.",
         figure: {
-          // Put your figure here. A still: "assets/nozzle-particles.png"
-          // A silent loop:  src: "assets/nozzle-loop.mp4"
-          //                 poster: "assets/nozzle-still.jpg"
-          src: "",
-          alt: "Simulation of the powder delivery nozzle",
-          caption: "particle tracks · nozzle exit",
-          diagram: [
-            "carrier gas + powder → high-speed jet",
-            "3D CFD ⟷ Lagrangian particle dynamics",
-            "design of experiments · validated on the rig"
-          ]
+          src: "assets/Animated 3×3 CFD Flow Field.gif",
+          alt: "Animated velocity field showing the powder-laden stream being switched from the straight channel into the branch",
+          caption: "velocity field · the stream switching into the branch"
         },
         bullets: [
           "3D CFD of the internal gas flow coupled with Lagrangian particle dynamics",
@@ -254,11 +247,18 @@ const CONTENT = {
         meta: "Bachelor's thesis · NED University of Engineering and Technology · 2023",
         title: "Machine Learning to steer a particle streak velocimetry solver",
         summary: "Particle streak velocimetry recovers a particle's trajectory from a single long-exposure frame, but the fit is non-convex, so the reference algorithm runs eight bounded least-squares fits per streak and keeps the best. I asked whether a classifier could predict which fitting condition will win, cutting eight fits to one while the velocities still come from the physical model.",
-        figure: {
-          src: "assets/streak-images.jpg",
-          alt: "Short-exposure particle images beside long-exposure streaks in flow past a capped cylinder",
-          caption: "flow past a capped cylinder, Re = 1280 · short exposure (left), streaks (right)"
-        },
+        figure: [
+          {
+            src: "assets/streak-images.jpg",
+            alt: "Short-exposure particle images beside long-exposure streaks in flow past a capped cylinder",
+            caption: "real streaks · flow past a capped cylinder, Re = 1280 · short exposure (left), long exposure (right)"
+          },
+          {
+            src: "assets/streak.png",
+            alt: "A single synthetic streak from Hill's spherical vortex, centred in a 512 by 512 pixel frame",
+            caption: "synthetic training streak · Hill's spherical vortex · 512 × 512 px"
+          }
+        ],
         bullets: [
           "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex with known trajectories, auto-labelled by their best fitting condition",
           "Cast condition selection as image classification over a VGG16 base on 512 × 512 frames",

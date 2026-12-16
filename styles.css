@@ -570,12 +570,20 @@ body::before {
   padding: 0.24rem 0.55rem;
 }
 
+/* a project may show one figure or a stack of them */
+.project__figurewrap--stacked {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .figure { margin: 0; }
 .figure img {
   width: 100%;
+  height: auto;
+  display: block;
   border-radius: 3px;
   border: 1px solid var(--rule);
-  background: var(--ink-raised);
+  background: #FFFFFF;
 }
 .figure figcaption {
   font-family: var(--mono);
@@ -816,9 +824,10 @@ body::before {
 
 .figure video {
   width: 100%;
+  height: auto;
   border-radius: 3px;
   border: 1px solid var(--rule);
-  background: var(--ink-raised);
+  background: #FFFFFF;
   display: block;
 }
 .figure__play {
