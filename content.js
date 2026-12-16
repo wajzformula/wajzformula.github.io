@@ -409,7 +409,8 @@ const CONTENT = {
       { name: "NED University of Engineering and Technology", src: "assets/NED logo.jfif", href: "https://www.neduet.edu.pk/" },
       { name: "Fraunhofer ILT",                  src: "assets/Fraunhofer.jpeg", href: "https://www.ilt.fraunhofer.de/" },
       { name: "IFP Energies nouvelles",          src: "assets/logo_ifpen.jpg",      href: "https://www.ifpenergiesnouvelles.com/" },
-      { name: "Erasmus Mundus",                  src: "assets/multiphase masters.jpeg",    href: "" }
+      { name: "Erasmus Mundus",                  src: "assets/multiphase masters.jpeg",    href: "" },
+      { name: "Lucky–Yunus Energy",              src: "assets/logo-lucky-yunus.png",       href: "" }
     ]
   },
 
