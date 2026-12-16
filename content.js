@@ -197,6 +197,36 @@ const CONTENT = {
       },
 
       {
+        meta: "Bachelor's thesis · NED University of Engineering and Technology · 2023",
+        title: "Machine Learning to steer a particle streak velocimetry solver",
+        summary: "Particle streak velocimetry recovers a particle's trajectory from a single long-exposure frame, but the fit is non-convex, so the reference algorithm runs eight bounded least-squares fits per streak and keeps the best. I asked whether a classifier could predict which fitting condition will win, cutting eight fits to one while the velocities still come from the physical model.",
+        figure: [
+          {
+            src: "assets/streak-images.jpg",
+            alt: "Short-exposure particle images beside long-exposure streaks in flow past a capped cylinder",
+            caption: "real streaks · flow past a capped cylinder, Re = 1280 · short exposure (left), long exposure (right)"
+          },
+          {
+            src: "assets/streak.png",
+            alt: "A single synthetic streak from Hill's spherical vortex, centred in a 512 by 512 pixel frame",
+            caption: "synthetic training streak · Hill's spherical vortex · 512 × 512 px"
+          }
+        ],
+        bullets: [
+          "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex with known trajectories, auto-labelled by their best fitting condition",
+          "Cast condition selection as image classification over a VGG16 base on 512 × 512 frames",
+          "The recorded training run did not learn — accuracy sat at chance and the loss read exactly zero",
+          "Diagnosed the causes in code review: a softmax sized for eight classes against three integer labels, a dense head of 33.6 M weights on training images, and rotation augmentation that corrupts the very labels it was meant to enrich",
+          "The lesson I took into graduate work: validate a learned shortcut against the solver it replaces before claiming a speedup"
+        ],
+        stats: [
+          { value: "8 → 1", label: "fits per streak, the speedup the method targets" },
+          { value: "chance", label: "accuracy reached by the recorded run; not yet demonstrated" }
+        ],
+        tags: ["MATLAB", "Python", "Keras", "Machine learning", "Flow measurement"]
+      },
+
+      {
         meta: "Course project · Multiphase CFD · 2025",
         title: "Bubble transport and air entrainment in a rotating gear pump",
         summary: "Gear pumps entrain air, and the entrained gas changes the pressure they can hold. I ran transient two-phase simulations of a rotating pump to see where the gas goes and what it does to performance.",
@@ -241,36 +271,6 @@ const CONTENT = {
         ],
         stats: [],
         tags: ["Eulerian multiphase", "Solid–liquid flow"]
-      },
-
-      {
-        meta: "Bachelor's thesis · NED University of Engineering and Technology · 2023",
-        title: "Machine Learning to steer a particle streak velocimetry solver",
-        summary: "Particle streak velocimetry recovers a particle's trajectory from a single long-exposure frame, but the fit is non-convex, so the reference algorithm runs eight bounded least-squares fits per streak and keeps the best. I asked whether a classifier could predict which fitting condition will win, cutting eight fits to one while the velocities still come from the physical model.",
-        figure: [
-          {
-            src: "assets/streak-images.jpg",
-            alt: "Short-exposure particle images beside long-exposure streaks in flow past a capped cylinder",
-            caption: "real streaks · flow past a capped cylinder, Re = 1280 · short exposure (left), long exposure (right)"
-          },
-          {
-            src: "assets/streak.png",
-            alt: "A single synthetic streak from Hill's spherical vortex, centred in a 512 by 512 pixel frame",
-            caption: "synthetic training streak · Hill's spherical vortex · 512 × 512 px"
-          }
-        ],
-        bullets: [
-          "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex with known trajectories, auto-labelled by their best fitting condition",
-          "Cast condition selection as image classification over a VGG16 base on 512 × 512 frames",
-          "The recorded training run did not learn — accuracy sat at chance and the loss read exactly zero",
-          "Diagnosed the causes in code review: a softmax sized for eight classes against three integer labels, a dense head of 33.6 M weights on training images, and rotation augmentation that corrupts the very labels it was meant to enrich",
-          "The lesson I took into graduate work: validate a learned shortcut against the solver it replaces before claiming a speedup"
-        ],
-        stats: [
-          { value: "8 → 1", label: "fits per streak, the speedup the method targets" },
-          { value: "chance", label: "accuracy reached by the recorded run; not yet demonstrated" }
-        ],
-        tags: ["MATLAB", "Python", "Keras", "Machine learning", "Flow measurement"]
       }
 
     ]
