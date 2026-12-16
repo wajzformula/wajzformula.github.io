@@ -227,50 +227,34 @@ const CONTENT = {
       },
 
       {
-        meta: "Course project · Multiphase CFD · 2025",
-        title: "Bubble transport and air entrainment in a rotating gear pump",
-        summary: "Gear pumps entrain air, and the entrained gas changes the pressure they can hold. I ran transient two-phase simulations of a rotating pump to see where the gas goes and what it does to performance.",
-        figure: {
-          src: "",
-          alt: "Liquid and gas phase distribution inside the gear pump",
-          caption: "phase distribution · one revolution",
-          diagram: [
-            "liquid + entrained air · one revolution",
-            "dynamic mesh · rigid body motion",
-            "Eulerian mixture · ANSYS Fluent"
-          ]
-        },
-        bullets: [
-          "Eulerian mixture model in ANSYS Fluent for the liquid–gas system",
-          "CAD prepared and corrected, then meshed with boundary-layer inflation where pressure and the interface had to be resolved",
-          "Dynamic mesh with rigid body motion to resolve the gear rotation",
-          "Analysed phase distribution, air entrainment, pressure and velocity fields, and interphase behaviour"
+        meta: "Course project · Multiphase Flow in Engineering Systems, TUM · Winter 2025 · team of 6",
+        title: "Multiphase flow and transport in a rotating gear pump",
+        summary: "A gear pump running on aerated oil: 95% oil with 5% entrained air, gears turning at 125 rad/s. We simulated it transiently in ANSYS Fluent with a dynamic mesh, to see how the air redistributes as the pump primes and whether the gears seal well enough to displace the mixture. I ran the pre-processing — geometry, fluid domain, mesh and the dynamic mesh setup that the whole transient depends on.",
+        figure: [
+          {
+            src: "assets/gear-pump-velocity.gif",
+            alt: "Velocity magnitude in the gear pump at four simulated times, 0.5 to 1.96 seconds, on one colour scale",
+            caption: "velocity magnitude · four solved times, 0.5 → 1.96 s · one scale"
+          },
+          {
+            src: "assets/gear-pump-velocity-196s.jpg",
+            alt: "Velocity magnitude at 1.96 seconds, rescaled so the structure in the gear cavities is visible",
+            caption: "the same field at 1.96 s, rescaled to 0–14.5 m/s"
+          }
         ],
-        stats: [],
-        tags: ["ANSYS Fluent", "Eulerian mixture", "Dynamic mesh", "Interfacial flow"]
-      },
-
-      {
-        meta: "Course project · Multiphase transport · 2025",
-        title: "Solid–liquid flow with particles injected through an inlet",
-        summary: "A two-dimensional study of discrete solid particles entering a liquid domain through an inlet opening, modelled in an Eulerian framework to follow how the particle phase distributes itself as the flow develops.",
-        figure: {
-          src: "",
-          alt: "Particle distribution in the solid–liquid domain",
-          caption: "particle distribution",
-          diagram: [
-            "inlet → discrete solid particles",
-            "2-D Eulerian domain · phase interaction",
-            "particle distribution · velocity field"
-          ]
-        },
         bullets: [
-          "Eulerian multiphase framework chosen for the solid–liquid system",
-          "Particle distribution and phase interaction tracked through the domain",
-          "Velocity fields and flow development analysed as the inlet stream spreads"
+          "Turned structural CAD into a watertight fluid domain: Boolean subtraction of the gear solids from the housing, non-functional features removed, sharp angles repaired, model faults down to zero",
+          "Split it into three cell zones — housing and one per gear — because the dynamic mesh needs separate zones to carry independent angular velocities",
+          "Swept triangular mesh for 2.5D remeshing, with the remeshing length scales and skewness limits set so the solver survives the gears closing on each other",
+          "Mixture model with slip velocity, standard k-epsilon with enhanced wall treatment, PISO with PRESTO! for the pressure, domain patched with oil so the pump starts primed",
+          "Found and reported the limit honestly: a student-licence cell cap forced a 4 mm global mesh against the 0.5–1 mm the geometry needs, leaving two cells across the 3.4 mm tip clearance"
         ],
-        stats: [],
-        tags: ["Eulerian multiphase", "Solid–liquid flow"]
+        stats: [
+          { value: "125 rad/s", label: "gear speed, with 5% air by volume at the inlet" },
+          { value: "3.4 mm", label: "tip clearance the mesh had to resolve; only two cells fitted" },
+          { value: "1.0 s", label: "last time the solution stays physical; it diverges after" }
+        ],
+        tags: ["ANSYS Fluent", "Mixture model", "Dynamic mesh", "2.5D remeshing", "k-epsilon", "Pre-processing"]
       }
 
     ]
