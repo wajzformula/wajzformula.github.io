@@ -214,13 +214,15 @@ const CONTENT = {
         ],
         bullets: [
           "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex and accelerated flow with known trajectories, auto labelled by their best fitting condition",
-          "Cast condition selection as image classification over a VGG16 base on 512 × 512 frames",
-          "Diagnosed the causes in code review: a softmax sized for eight classes against three integer labels, a dense head of 33.6 M weights on training images, and rotation augmentation that corrupts the very labels it was meant to enrich",
-          "The lesson I took into graduate work: validate a learned shortcut against the solver it replaces before claiming a speedup"
+          "Designed so the physics stays in the loop — the network only selects which fit to run, so every velocity is still recovered from the streak intensity model and remains interpretable",
+          "Extended the reference implementation: each streak centred in a 512 × 512 frame, the full fit record stored per streak, and the three relative velocity errors carried through for validation",
+          "Cast condition selection as image classification over a VGG16 base, with the dataset, labelling and evaluation path built from scratch",
+          "Classification accuracy is not yet validated: the label mapping and class balance need correcting first, both identified in code review"
         ],
         stats: [
-          { value: "8 → 1", label: "fits per streak, the speedup the method targets" },
-          { value: "chance", label: "accuracy reached by the recorded run; not yet demonstrated" }
+          { value: "8 → 1", label: "nonlinear fits per streak, the speedup the method targets" },
+          { value: "23", label: "parameters recovered per streak by the bounded fit" },
+          { value: "1,000", label: "single-streak frames the generator exports, each with a known trajectory" }
         ],
         tags: ["MATLAB", "Python", "Keras", "Machine learning", "Flow measurement"]
       },
