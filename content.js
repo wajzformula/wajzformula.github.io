@@ -80,7 +80,7 @@ const CONTENT = {
     label: "About",
     heading: "Physics I can defend, code I can run",
     paragraphs: [
-      "I build and validate experimentallay the mathematical models of multiphase systems. Most of my work sits where a continuous fluid meets a dispersed phase",
+      "I build and validate experimentally the mathematical models of multiphase systems. Most of my work sits where a continuous fluid meets a dispersed phase",
       "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimiaztion analyses on high speed venturi powder delivery device.",
       "The problems I like need a model that is honest about its assumptions and still cheap enough to run."
     ],
@@ -124,7 +124,7 @@ const CONTENT = {
      --------------------------------------------------------------------- */
   work: {
     label: "Work",
-    heading: "Some simulations and solvers",
+    heading: "Highlights",
     intro: "Thesis, placement and course work, from solvers in scratch to industrial CFD studies.",
     items: [
 
@@ -150,19 +150,19 @@ const CONTENT = {
       },
 
       {
-        meta: "Group project with IFP Energies nouvelles · Multiphase Master · team of 4",
+        meta: "Group project with IFP Energies nouvelles · Multiphase Master",
         title: "Pneumatic transport of plastic waste and biomass",
-        summary: "Plastic waste and biomass are conveyed pneumatically to downstream processing, and the pressure loss along the line decides whether it works. We built a zero-dimensional two-fluid model that estimates pressure loss and solid volume fraction quickly, and validated it against the conveying experiments of Rautiainen et al.",
+        summary: "Plastic waste and biomass are conveyed pneumatically to downstream processing, and the pressure loss along the line decides whether it works. We built a zero dimensional two-fluid model that estimates pressure loss and solid volume fraction quickly, and validated it against the conveying experiments of Rautiainen et al.",
         figure: {
           src: "assets/pneumatic-pressure-loss.jpg",
-          alt: "Predicted and measured pressure loss against fluid velocity for seven solid mass fluxes",
-          caption: "pressure loss · model vs experiment · seven mass fluxes"
+          alt: "Predicted and measured pressure loss against fluid velocity for solid mass fluxes",
+          caption: "pressure loss · model vs experiment · mass fluxes"
         },
         bullets: [
           "Two-fluid framework with fluid and solid momentum balances, and wall friction through fitted parameters",
           "Three root finders compared — SciPy fsolve, bisection and Newton–Raphson: Newton–Raphson converged fastest, bisection was the most stable",
           "Six drag closures implemented: Richardson–Zaki, Ishii–Zuber, Ergun, Buyevich, and the non-spherical Markauskas and Yang/Ergun–Wen–Yu correlations",
-          "A hydrostatic term added to the momentum balance removed a systematic under-prediction of the pressure gradient",
+          "A hydrostatic term added to the momentum balance removed a systematic under prediction of the pressure gradient",
           "The model reproduces the trends and the sensitivity to process variables, but under-predicts the absolute pressure loss at high flow rates"
         ],
         stats: [
@@ -170,36 +170,36 @@ const CONTENT = {
           { value: "5.1–80.7", label: "solid mass flux, kg/m²/s, across seven loadings" },
           { value: "6", label: "drag closures compared against the same data" }
         ],
-        tags: ["Python", "Two-fluid model", "Gas–solid flow", "Drag closures", "Root finding"]
+        tags: ["Python", "Two-fluid model", "Gas–solid flow", "Drag closures"]
       },
 
       {
-        meta: "Course project · Computational Thermo-Fluid Dynamics · Feb 2026 · with Taha Javed",
-        title: "Verification and validation of a 2-D natural convection solver",
-        summary: "Natural convection in a differentially heated square cavity is the classical benchmark for buoyancy-driven flow. We wrote the solver in the stream function–vorticity formulation under the Boussinesq approximation, then put it through a full verification and validation study rather than stopping at a plausible-looking picture.",
+        meta: "Computational Thermo-Fluid Dynamics · Feb 2026",
+        title: "Verification and validation of a convection solver",
+        summary: "Natural convection in a differentially heated square cavity is the classical benchmark for buoyancy driven flow. Wrote the solver in the stream function–vorticity formulation under the Boussinesq approximation, then put it through a full verification and validation study.",
         figure: {
           src: "assets/convection-velocity.jpg",
           alt: "Velocity magnitude and streamlines in the differentially heated cavity",
           caption: "velocity magnitude and streamlines · Ra = 10⁴"
         },
         bullets: [
-          "Second-order finite differences on a structured Cartesian grid, driven to steady state by a pseudo-transient scheme with relaxation",
-          "Grid refinement over N = 21 to 61; observed order of accuracy recovered by Richardson extrapolation",
+          "Second order finite differences on a structured Cartesian grid, driven to steady state by a pseudo transient scheme with relaxation",
+          "Grid refinement; observed order of accuracy recovered by Richardson extrapolation",
           "Verified independently of benchmark data by a closed energy balance and by the symmetry of the velocity field",
-          "Validated against de Vahl Davis (1983) on Nusselt number, stream function and velocity extrema at Ra = 10³, 10⁴ and 10⁵"
+          "Validated against de Vahl Davis on Nusselt number, stream function and velocity extrema at Ra = 10³, 10⁴ and 10⁵"
         ],
         stats: [
           { value: "2.00%", label: "largest error against de Vahl Davis; most quantities under 1%" },
           { value: "2.02", label: "observed order of accuracy, against 2 by construction" },
           { value: "10⁻⁷", label: "symmetry error and convergence tolerance" }
         ],
-        tags: ["Python", "Finite difference", "Stream function–vorticity", "Boussinesq", "Verification & validation"]
+        tags: ["Finite difference", "Stream function–vorticity", "Boussinesq", "Verification & validation"]
       },
 
       {
         meta: "Bachelor's thesis · NED University of Engineering and Technology · 2023",
         title: "Machine Learning to steer a particle streak velocimetry solver",
-        summary: "Particle streak velocimetry recovers a particle's trajectory from a single long-exposure frame, but the fit is non-convex, so the reference algorithm runs eight bounded least-squares fits per streak and keeps the best. I asked whether a classifier could predict which fitting condition will win, cutting eight fits to one while the velocities still come from the physical model.",
+        summary: "In Particle Streak Velocimetry, a particle's trajectory is recovered from a single long-exposure frame. Eight bounded least-squares fits are performed for each streak, and the best fit is selected. A classifier was investigated to predict the best fitting condition, reducing the number of fits from eight to one while velocity estimation was kept based on the physical model.",
         figure: [
           {
             src: "assets/streak-images.jpg",
@@ -209,13 +209,12 @@ const CONTENT = {
           {
             src: "assets/streak.png",
             alt: "A single synthetic streak from Hill's spherical vortex, centred in a 512 by 512 pixel frame",
-            caption: "synthetic training streak · Hill's spherical vortex · 512 × 512 px"
+            caption: "synthetic training streak · 512 × 512 px"
           }
         ],
         bullets: [
-          "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex with known trajectories, auto-labelled by their best fitting condition",
+          "Built the full pipeline: a MATLAB generator rendering synthetic streaks from Hill's spherical vortex and accelerated flow with known trajectories, auto labelled by their best fitting condition",
           "Cast condition selection as image classification over a VGG16 base on 512 × 512 frames",
-          "The recorded training run did not learn — accuracy sat at chance and the loss read exactly zero",
           "Diagnosed the causes in code review: a softmax sized for eight classes against three integer labels, a dense head of 33.6 M weights on training images, and rotation augmentation that corrupts the very labels it was meant to enrich",
           "The lesson I took into graduate work: validate a learned shortcut against the solver it replaces before claiming a speedup"
         ],
