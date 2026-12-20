@@ -67,7 +67,7 @@ const CONTENT = {
     portraitAlt: "Muhammad Wajih Uddin",
 
     buttons: [
-      { label: "Download CV",  href: "assets/CV.pdf" }
+      { label: "Download CV",  href: "assets/CV for github portfolio website.pdf" }
     ],
     // Tells visitors the background reacts to them. Keep it short.
     hint: "move to disturb the field"
@@ -78,7 +78,7 @@ const CONTENT = {
      --------------------------------------------------------------------- */
   about: {
     label: "About",
-    heading: "Physics I can defend, code I can run",
+    heading: "Physics I can defend, simulation and code I can run",
     paragraphs: [
       "I build and validate experimentally the mathematical models of multiphase systems. Most of my work sits where a continuous fluid meets a dispersed phase.",
       "I trained as a mechanical engineer at NED University in Karachi, then joined the Erasmus Mundus master's in Multiphase Flow Systems, studying across TUM, Politecnico di Torino and IMT Mines Saint-Étienne. Between them I spent months at IFP Energies nouvelles on gas–solid transport, at Lucky-Yunus Power plant, and wrote my thesis at Fraunhofer ILT in Aachen on CFD and optimization analyses on high speed venturi powder delivery device.",
